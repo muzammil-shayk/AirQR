@@ -60,14 +60,3 @@ jobs:
         run: npm run build
         env:
           NODE_ENV: production
-
-      - name: Install Vercel CLI
-        run: npm install --global vercel@latest
-        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
-
-      - name: Deploy to Vercel
-        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
-        run: vercel --prod --token ${{ secrets.VERCEL_TOKEN }} --yes
-        env:
-          VERCEL_ORG_ID: ${{ secrets.ORG_ID }}
-          VERCEL_PROJECT_ID: ${{ secrets.PROJECT_ID }}
